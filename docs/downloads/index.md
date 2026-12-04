@@ -11,6 +11,10 @@ Each unit has three downloadable files. Files open in Word, PowerPoint or Google
 |---|---|---|---|
 | 1. Soil, Seeds & the Planting Calendar | [Workbook (.docx)](unit-1-student-workbook.docx) | [Slides (.pptx)](unit-1-teacher-slides.pptx) | [Quiz (.zip)](unit-1-canvas-quiz.zip) |
 
+## Videos
+
+The four Unit 1 videos can be streamed or downloaded from the [Videos](../videos/index.md) page.
+
 ## Importing the Canvas quiz
 
 1. In your Canvas course, open **Settings**, then **Import Course Content**.

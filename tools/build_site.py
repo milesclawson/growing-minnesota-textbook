@@ -34,6 +34,23 @@ def mascot(pose, text, depth, title=None):
             f'    {text}\n')
 
 
+VIDEOS = {
+    "1.1": ("greenhouse-safety-and-notebook", "Greenhouse Safety and Your Field Notebook"),
+    "1.3": ("how-to-run-a-jar-test", "How to Run a Jar Test"),
+    "1.5": ("inside-a-seed-and-germination-test", "Inside a Seed and the Germination Test"),
+    "1.6": ("inside-a-seed-and-germination-test", "Inside a Seed and the Germination Test"),
+    "1.8": ("count-back-from-frost", "Count Back from Frost: Building a Planting Calendar"),
+}
+
+
+def video_block(slug, title, depth=3):
+    up = "../" * depth
+    return (f'<video controls preload="metadata" width="100%" poster="{up}videos/{slug}-poster.png" title="{title}">\n'
+            f'  <source src="{up}videos/{slug}.mp4" type="video/mp4">\n'
+            f'  <track kind="captions" src="{up}videos/{slug}.vtt" srclang="en" label="English" default>\n'
+            f'  Your browser does not support video.\n</video>\n')
+
+
 def lesson_page(U, L, idx, lessons):
     d = 3  # units/<slug>/<lesson>/
     prev_l = lessons[idx - 1] if idx > 0 else None
@@ -54,6 +71,10 @@ def lesson_page(U, L, idx, lessons):
     s.append("## Learn\n")
     s.append("\n\n".join(L["learn"]) + "\n")
     s.append(f'!!! abstract "Key idea"\n    {L["key_idea"]}\n')
+    if L["id"] in VIDEOS:
+        slug, vt = VIDEOS[L["id"]]
+        s.append(f"## Watch: {vt}\n")
+        s.append(video_block(slug, vt))
     if L.get("sim"):
         s.append("## Try the Tool\n")
         s.append(f'<iframe class="sim-frame" src="{"../" * d}sims/{L["sim"]}/main.html" title="{L["sim"].replace("-", " ").title()}" height="{ {"soil-jar-test": 420, "planting-calendar": 680}[L["sim"]] }" loading="lazy"></iframe>\n')

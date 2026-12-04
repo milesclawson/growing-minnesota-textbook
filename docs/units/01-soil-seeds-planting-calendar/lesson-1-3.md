@@ -45,6 +45,14 @@ Loam is the gardener's favorite texture. It has about 40 percent sand, 40 percen
 !!! abstract "Key idea"
     Texture is a recipe: how much sand, silt, and clay a soil contains.
 
+## Watch: How to Run a Jar Test
+
+<video controls preload="metadata" width="100%" poster="../../../videos/how-to-run-a-jar-test-poster.png" title="How to Run a Jar Test">
+  <source src="../../../videos/how-to-run-a-jar-test.mp4" type="video/mp4">
+  <track kind="captions" src="../../../videos/how-to-run-a-jar-test.vtt" srclang="en" label="English" default>
+  Your browser does not support video.
+</video>
+
 ## Try the Tool
 
 <iframe class="sim-frame" src="../../../sims/soil-jar-test/main.html" title="Soil Jar Test" height="420" loading="lazy"></iframe>

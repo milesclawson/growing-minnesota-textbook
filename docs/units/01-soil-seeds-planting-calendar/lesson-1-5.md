@@ -43,6 +43,14 @@ Germination needs three things: water, oxygen, and a suitable temperature. Cool-
 !!! abstract "Key idea"
     A seed has everything needed to start: protection, a baby plant, and stored food. It only needs the right conditions.
 
+## Watch: Inside a Seed and the Germination Test
+
+<video controls preload="metadata" width="100%" poster="../../../videos/inside-a-seed-and-germination-test-poster.png" title="Inside a Seed and the Germination Test">
+  <source src="../../../videos/inside-a-seed-and-germination-test.mp4" type="video/mp4">
+  <track kind="captions" src="../../../videos/inside-a-seed-and-germination-test.vtt" srclang="en" label="English" default>
+  Your browser does not support video.
+</video>
+
 ## Do: Bean dissection
 
 **Materials:** Soaked and dry lima beans, Hand lenses, Toothpicks, Paper plates, Rulers

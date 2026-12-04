@@ -44,6 +44,14 @@ Use a damp (not dripping) paper towel in a zip bag. Place it somewhere warm and 
 !!! abstract "Key idea"
     A fair test changes one variable and keeps the rest the same.
 
+## Watch: Inside a Seed and the Germination Test
+
+<video controls preload="metadata" width="100%" poster="../../../videos/inside-a-seed-and-germination-test-poster.png" title="Inside a Seed and the Germination Test">
+  <source src="../../../videos/inside-a-seed-and-germination-test.mp4" type="video/mp4">
+  <track kind="captions" src="../../../videos/inside-a-seed-and-germination-test.vtt" srclang="en" label="English" default>
+  Your browser does not support video.
+</video>
+
 ## Do: Germination test
 
 **Materials:** Seeds (two lots), Zip bags, Paper towels, Markers, Tape, Spray bottle

@@ -44,6 +44,14 @@ Scientists keep a notebook. In this class, every entry has the same headings: Da
 !!! abstract "Key idea"
     Every claim you make in this class needs evidence from your data.
 
+## Watch: Greenhouse Safety and Your Field Notebook
+
+<video controls preload="metadata" width="100%" poster="../../../videos/greenhouse-safety-and-notebook-poster.png" title="Greenhouse Safety and Your Field Notebook">
+  <source src="../../../videos/greenhouse-safety-and-notebook.mp4" type="video/mp4">
+  <track kind="captions" src="../../../videos/greenhouse-safety-and-notebook.vtt" srclang="en" label="English" default>
+  Your browser does not support video.
+</video>
+
 ## This Semester
 
 === "Fall version"

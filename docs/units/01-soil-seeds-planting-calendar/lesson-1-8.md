@@ -43,6 +43,14 @@ Frost-hardy crops can be planted earlier in spring and later in fall. Frost-tend
 !!! abstract "Key idea"
     Planting dates come from a frost date and a crop's timing. You count, you do not guess.
 
+## Watch: Count Back from Frost: Building a Planting Calendar
+
+<video controls preload="metadata" width="100%" poster="../../../videos/count-back-from-frost-poster.png" title="Count Back from Frost: Building a Planting Calendar">
+  <source src="../../../videos/count-back-from-frost.mp4" type="video/mp4">
+  <track kind="captions" src="../../../videos/count-back-from-frost.vtt" srclang="en" label="English" default>
+  Your browser does not support video.
+</video>
+
 ## Try the Tool
 
 <iframe class="sim-frame" src="../../../sims/planting-calendar/main.html" title="Planting Calendar" height="680" loading="lazy"></iframe>
