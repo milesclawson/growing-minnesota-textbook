@@ -1,0 +1,22 @@
+/* Wren the red wiggler: learning mascot admonitions */
+:root{--mascot-size:90px}
+.md-typeset [class*="mascot-"]{font-size:inherit}
+.md-typeset .admonition.mascot-welcome,.md-typeset details.mascot-welcome{border-color:#2e7d32;background:#e8f5e9}
+.md-typeset .mascot-welcome>.admonition-title,.md-typeset .mascot-welcome>summary{background:#2e7d32;color:#fff}
+.md-typeset .admonition.mascot-thinking,.md-typeset details.mascot-thinking{border-color:#b28704;background:#fff8e1}
+.md-typeset .mascot-thinking>.admonition-title,.md-typeset .mascot-thinking>summary{background:#b28704;color:#fff}
+.md-typeset .admonition.mascot-tip,.md-typeset details.mascot-tip{border-color:#00897b;background:#e0f2f1}
+.md-typeset .mascot-tip>.admonition-title,.md-typeset .mascot-tip>summary{background:#00897b;color:#fff}
+.md-typeset .admonition.mascot-warning,.md-typeset details.mascot-warning{border-color:#c62828;background:#ffebee}
+.md-typeset .mascot-warning>.admonition-title,.md-typeset .mascot-warning>summary{background:#c62828;color:#fff}
+.md-typeset .admonition.mascot-celebration,.md-typeset details.mascot-celebration{border-color:#1b5e20;background:#14301c;color:#e8f5e9}
+.md-typeset .mascot-celebration>.admonition-title,.md-typeset .mascot-celebration>summary{background:#1b5e20;color:#fff}
+.md-typeset .admonition.mascot-encourage,.md-typeset details.mascot-encourage{border-color:#0277bd;background:#e1f5fe}
+.md-typeset .mascot-encourage>.admonition-title,.md-typeset .mascot-encourage>summary{background:#0277bd;color:#fff}
+.md-typeset .admonition.mascot-neutral,.md-typeset details.mascot-neutral{border-color:#546e7a;background:#eceff1}
+.md-typeset .mascot-neutral>.admonition-title,.md-typeset .mascot-neutral>summary{background:#546e7a;color:#fff}
+.md-typeset [class*="mascot-"]>.admonition-title,.md-typeset [class*="mascot-"]>summary{text-align:left;padding-left:.8rem}
+.md-typeset [class*="mascot-"]>.admonition-title::before,.md-typeset [class*="mascot-"]>summary::before{display:none}
+.mascot-admonition-img{float:left;width:var(--mascot-size);height:var(--mascot-size);margin:0 .6em 0 0;object-fit:contain}
+.md-typeset [class*="mascot-"]::after{content:"";display:block;clear:both}
+[data-md-color-scheme="slate"] .md-typeset .admonition.mascot-welcome,[data-md-color-scheme="slate"] .md-typeset .admonition.mascot-thinking,[data-md-color-scheme="slate"] .md-typeset .admonition.mascot-tip,[data-md-color-scheme="slate"] .md-typeset .admonition.mascot-warning,[data-md-color-scheme="slate"] .md-typeset .admonition.mascot-encourage,[data-md-color-scheme="slate"] .md-typeset .admonition.mascot-neutral{color:#222}

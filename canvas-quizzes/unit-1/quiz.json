@@ -1,0 +1,246 @@
+{
+  "title": "Growing Minnesota Unit 1 Quiz: Soil, Seeds & the Planting Calendar",
+  "description": "Ten multiple-choice questions and one CER writing prompt.",
+  "quiz_type": "assignment",
+  "shuffle_answers": true,
+  "scoring_policy": "keep_highest",
+  "allowed_attempts": 2,
+  "show_correct_answers": true,
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "text": "Which list names the four parts of soil?",
+      "points": 1,
+      "choices": [
+        {
+          "text": "Minerals, organic matter, water, and air",
+          "correct": true
+        },
+        {
+          "text": "Sand, silt, clay, and loam",
+          "correct": false
+        },
+        {
+          "text": "Roots, leaves, stems, and seeds",
+          "correct": false
+        },
+        {
+          "text": "Water, sunlight, wind, and heat",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "text": "A soil feels smooth like flour when rubbed. Which particle is most common?",
+      "points": 1,
+      "choices": [
+        {
+          "text": "Sand",
+          "correct": false
+        },
+        {
+          "text": "Silt",
+          "correct": true
+        },
+        {
+          "text": "Clay",
+          "correct": false
+        },
+        {
+          "text": "Gravel",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "text": "In a jar test, which layer settles to the bottom first?",
+      "points": 1,
+      "choices": [
+        {
+          "text": "Clay",
+          "correct": false
+        },
+        {
+          "text": "Silt",
+          "correct": false
+        },
+        {
+          "text": "Sand",
+          "correct": true
+        },
+        {
+          "text": "Organic matter",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "text": "A sand layer is 20 mm and all layers total 80 mm. What percent is sand?",
+      "points": 1,
+      "choices": [
+        {
+          "text": "20%",
+          "correct": false
+        },
+        {
+          "text": "25%",
+          "correct": true
+        },
+        {
+          "text": "40%",
+          "correct": false
+        },
+        {
+          "text": "80%",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "text": "Which soil texture has a balanced mix of sand, silt, and clay?",
+      "points": 1,
+      "choices": [
+        {
+          "text": "Loam",
+          "correct": true
+        },
+        {
+          "text": "Sandy soil",
+          "correct": false
+        },
+        {
+          "text": "Clay",
+          "correct": false
+        },
+        {
+          "text": "Gravel",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "text": "What do decomposers do in soil?",
+      "points": 1,
+      "choices": [
+        {
+          "text": "Absorb sunlight",
+          "correct": false
+        },
+        {
+          "text": "Break dead material into nutrients",
+          "correct": true
+        },
+        {
+          "text": "Make rocks",
+          "correct": false
+        },
+        {
+          "text": "Drain water",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "text": "Which part of a seed stores food for the embryo?",
+      "points": 1,
+      "choices": [
+        {
+          "text": "Seed coat",
+          "correct": false
+        },
+        {
+          "text": "Radicle",
+          "correct": false
+        },
+        {
+          "text": "Cotyledon",
+          "correct": true
+        },
+        {
+          "text": "Root hair",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "text": "8 of 10 radish seeds sprout. What is the germination rate?",
+      "points": 1,
+      "choices": [
+        {
+          "text": "8%",
+          "correct": false
+        },
+        {
+          "text": "10%",
+          "correct": false
+        },
+        {
+          "text": "18%",
+          "correct": false
+        },
+        {
+          "text": "80%",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "text": "To make a germination test fair, you should",
+      "points": 1,
+      "choices": [
+        {
+          "text": "Change two things at once",
+          "correct": false
+        },
+        {
+          "text": "Use different amounts of water",
+          "correct": false
+        },
+        {
+          "text": "Change one variable and keep the others the same",
+          "correct": true
+        },
+        {
+          "text": "Test only one seed",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "text": "Which crop is frost-tender and must wait until after the last spring frost?",
+      "points": 1,
+      "choices": [
+        {
+          "text": "Spinach",
+          "correct": false
+        },
+        {
+          "text": "Pea",
+          "correct": false
+        },
+        {
+          "text": "Kale",
+          "correct": false
+        },
+        {
+          "text": "Tomato",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "type": "essay",
+      "text": "Write a CER sentence about which of two soils drained faster. Include one number from your data.",
+      "points": 4
+    }
+  ]
+}

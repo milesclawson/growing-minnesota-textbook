@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planting Calendar</title>
+<style>
+:root{--g:#2e7d32;--gl:#e8f5e9;--a:#f9a825;--ink:#1f2a24;--mut:#5b6b62;--line:#d5e0d8;--cold:#e3f0fa;--warm:#fff4dc}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff;padding:14px}
+h1{font-size:1.15rem;margin:0 0 4px}p.s{margin:0 0 12px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+label{display:flex;flex-direction:column;font-size:.8rem;color:var(--mut);gap:3px}
+input[type=date]{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;color:var(--ink)}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{font:inherit;padding:7px 14px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th{background:var(--gl);text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:#1b5e20}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:.72rem;font-weight:600}
+.h{background:var(--cold);color:#0d47a1}.t{background:var(--warm);color:#8a5a00}
+.note{margin-top:10px;font-size:.82rem;color:var(--mut)}
+td.past{color:#9aa7a0}
+</style></head><body>
+<h1>Planting Calendar</h1>
+<p class="s">Enter your frost dates to see when to sow, transplant, and harvest. Dates are planning estimates.</p>
+<div class="row">
+ <label>Last spring frost<input type="date" id="spring"></label>
+ <label>First fall frost<input type="date" id="fall"></label>
+</div>
+<div class="tabs" role="tablist"><button role="tab" id="tS" aria-selected="true">Spring planning</button><button role="tab" id="tF" aria-selected="false">Fall planning</button></div>
+<div class="wrap"><table id="tbl"></table></div>
+<p class="note" id="note"></p>
+<script>
+const CROPS=[
+ // name, hardy, sowIndoorsWk (weeks before last frost, null=direct), moveWk (weeks from last frost; neg=before), daysFromMove, daysFromSeed (fall)
+ ["Radish",true,null,-4,28,28],["Spinach",true,null,-4,45,45],["Peas",true,null,-5,65,65],
+ ["Lettuce",true,6,-2,35,50],["Kale",true,6,-2,40,60],["Onion",true,12,-4,90,110],
+ ["Broccoli",true,8,-2,65,80],["Pepper",false,9,1,70,95],["Tomato",false,7,1,65,90],
+ ["Basil",false,6,1,35,55],["Bush bean",false,null,1,55,55],["Summer squash",false,3,1,50,60]
+];
+const $=id=>document.getElementById(id);
+const y=new Date().getFullYear();
+$("spring").value=y+"-05-15";$("fall").value=y+"-10-05";
+const D=s=>new Date(s+"T12:00:00");
+const add=(d,n)=>new Date(d.getTime()+n*86400000);
+const fmt=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+const today=new Date();
+let mode="S";
+function cell(d){return `<td class="${d<today?"past":""}">${fmt(d)}</td>`}
+function pill(h){return `<span class="pill ${h?"h":"t"}">${h?"Frost-hardy":"Frost-tender"}</span>`}
+function render(){
+ const ls=D($("spring").value),ff=D($("fall").value);
+ let h="";
+ if(mode==="S"){
+  h="<tr><th>Crop</th><th>Type</th><th>Sow indoors</th><th>Plant out</th><th>First harvest</th></tr>";
+  for(const [n,hd,si,mw,df] of CROPS){
+   const move=add(ls,mw*7);
+   const sow=si===null?null:add(ls,-si*7);
+   h+=`<tr><td><strong>${n}</strong></td><td>${pill(hd)}</td>${sow?cell(sow):"<td>Direct sow</td>"}${cell(move)}${cell(add(move,df))}</tr>`;
+  }
+  $("note").textContent="Plant out means moving plants outdoors or sowing seed directly in the ground. Tender crops go out about a week after the last frost date. Past dates are gray.";
+ }else{
+  h="<tr><th>Crop</th><th>Type</th><th>Days seed to harvest</th><th>Latest sow date</th><th>Will it finish?</th></tr>";
+  for(const [n,hd,,,,ds] of CROPS){
+   const latest=add(ff,-(ds+14));
+   h+=`<tr><td><strong>${n}</strong></td><td>${pill(hd)}</td><td>${ds}</td>${cell(latest)}<td>${hd?"Yes, if sown by the latest date":"Only if sown by the latest date; frost will end it"}</td></tr>`;
+  }
+  $("note").textContent="Latest sow date = first fall frost minus days to harvest minus 14 extra days, because plants grow slowly as days get shorter.";
+ }
+ $("tbl").innerHTML=h;
+}
+$("spring").onchange=$("fall").onchange=render;
+$("tS").onclick=()=>{mode="S";$("tS").setAttribute("aria-selected",true);$("tF").setAttribute("aria-selected",false);render()};
+$("tF").onclick=()=>{mode="F";$("tF").setAttribute("aria-selected",true);$("tS").setAttribute("aria-selected",false);render()};
+render();
+</script></body></html>

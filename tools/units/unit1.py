@@ -1,0 +1,640 @@
+"""Unit 1 content: Soil, Seeds & the Planting Calendar.
+
+One data source feeds the web lesson pages, the teacher guide page, the student
+workbook (.docx) and the teacher slide deck (.pptx). Add Units 2-5 as sibling
+modules with the same shape.
+"""
+
+UNIT = {
+    "number": 1,
+    "slug": "01-soil-seeds-planting-calendar",
+    "title": "Soil, Seeds & the Planting Calendar",
+    "weeks": "Weeks 1-4",
+    "meetings": 10,
+    "summary": (
+        "Students meet the greenhouse, learn the routines they will use all semester, and then go "
+        "underground: what soil is made of, why it matters, and how to read a seed. The unit ends "
+        "with a planting calendar built from real frost dates."
+    ),
+    "essential_questions": [
+        "What is soil made of, and what makes one soil better than another for growing food?",
+        "How do we know if a seed is alive and ready to grow?",
+        "How do growers decide when to plant in a place with a short growing season?",
+    ],
+    "pathway": [
+        ("Earth/Space Science (grade 9)", "Soil formation and weathering, soil texture charts, claim-evidence-reasoning writing, and graph types."),
+        ("AP Environmental Science", "Soil microbes, soil as a resource, and the first ideas behind land use."),
+        ("CAPS Natural Resources, Sustainability & Food Systems", "Plant growth, soil health, and designing plant experiments."),
+        ("Intro to Foods", "Seeing where vegetables start, and why safe handling begins at the garden."),
+    ],
+    "performance_task": {
+        "title": "Which soil should fill our seed-starting flats?",
+        "prompt": (
+            "Use your jar test, drainage test, and feel test data to recommend one soil blend for the class seed flats. "
+            "Write a claim-evidence-reasoning paragraph and include one graph or data table."
+        ),
+        "rubric": [
+            ("Claim", "States one clear recommendation that answers the question."),
+            ("Evidence", "Uses at least two measurements from your data (for example, percent sand and drainage time)."),
+            ("Reasoning", "Explains why those measurements matter for seeds, using the words texture, drainage, and air space."),
+            ("Data display", "Includes a labeled table or graph with units."),
+        ],
+    },
+    "checklist": [
+        "I can name the four parts of soil.",
+        "I can describe a soil by texture using the feel test and the jar test.",
+        "I can explain why decomposers matter in soil.",
+        "I can name the parts of a seed and what a seed needs to sprout.",
+        "I can calculate a germination rate.",
+        "I can read a seed packet and find the planting information I need.",
+        "I can find a sow date by counting from a frost date.",
+    ],
+}
+
+LESSONS = [
+    {
+        "id": "1.1",
+        "title": "Welcome to the Greenhouse",
+        "goal": "Learn the safety rules and routines you will use all semester.",
+        "targets": [
+            "I can follow greenhouse and lab safety rules.",
+            "I can set up my field notebook with the standard headings.",
+            "I can write a claim, evidence, and reasoning (CER) sentence.",
+        ],
+        "vocab": [
+            ("agriculture", "The science and practice of growing plants and raising animals for food, fiber, and fuel."),
+            ("variable", "Anything in an experiment that can change."),
+            ("data", "Measurements and observations you collect."),
+            ("CER", "Claim, Evidence, Reasoning: a way to answer a question with proof."),
+        ],
+        "launch": {
+            "title": "What counts as agriculture?",
+            "prompt": "Write down three things you ate today. For each one, name one farm, field, or greenhouse job that helped get it to you.",
+            "share": "Pair share, then two volunteers.",
+        },
+        "learn": [
+            "Agriculture is more than farms. It includes the people who grow, move, store, and sell food, and the scientists who study soil, plants, weather, and pests. A school greenhouse lets you try some of those jobs yourself.",
+            "Working in a greenhouse means working with water, tools, soil, and living things. The safety rules protect you and the plants. Walk, do not run. Wash your hands before and after plant work. Never taste anything unless your teacher says it is food and approves it. Report spills right away because wet floors are slippery.",
+            "Scientists keep a notebook. In this class, every entry has the same headings: Date, Question, What I did, What I saw (data), and What I think (CER). A claim is a one-sentence answer. Evidence is the data that supports it. Reasoning connects the evidence to a science idea.",
+        ],
+        "key_idea": "Every claim you make in this class needs evidence from your data.",
+        "mascot": ("welcome", "Hi, I'm Wren. I live in the soil and I help the plants grow. I'll be here to share questions, tips, and tricks. Every seed starts with a good question."),
+        "activity": {
+            "title": "Greenhouse walk and notebook setup",
+            "steps": [
+                "Tour the greenhouse with your crew. Find the water source, the tools, the thermometer, and the exits.",
+                "Sketch a map of the greenhouse in your notebook. Label at least six things.",
+                "Set up your notebook with the five standard headings.",
+                "Practice CER with this prompt: 'The greenhouse is warmer than outside.' What claim, evidence, and reasoning would you write? Use the sentence frames below.",
+                "Sign the safety agreement and choose your crew job.",
+            ],
+            "frames": [
+                "Claim: I think ____ because ____.",
+                "Evidence: The data show ____ (include numbers and units).",
+                "Reasoning: This matters because ____.",
+            ],
+            "materials": ["Field notebook", "Pencil", "Clipboard", "Safety agreement"],
+        },
+        "check": [
+            "Name two safety rules for the greenhouse.",
+            "Write one sentence that has a claim and evidence about something you noticed today.",
+        ],
+        "season": {
+            "fall": "Harvest the last summer crops (tomatoes, peppers, basil) after handwashing. Sow a quick first round of radish and lettuce in a greenhouse bed so students see something growing within weeks.",
+            "spring": "Install a data logger or min/max thermometer in the greenhouse and take the first reading. Students record how cold it is in the unheated building. The same logger is used again in March.",
+        },
+        "teacher": {
+            "prep": ["Print safety agreement and notebook headings.", "Post crew job cards (water, data, harvest, pests, cleanup).", "Walk the greenhouse before class and clear hazards."],
+            "materials": ["Notebooks", "Clipboards", "Thermometer", "Safety agreements", "Job cards"],
+            "moves": [
+                "Model a CER with a quick demo: put a thermometer in sun and shade and record both temperatures.",
+                "Have students read the safety rules aloud in crews, then act out one unsafe scenario and fix it.",
+            ],
+            "support": "Provide a sentence-frame card and let students sketch the map in pairs.",
+            "extension": "Eighth grade and returning students draft the crew job descriptions.",
+            "look_fors": ["Evidence that is only a feeling, not a measurement.", "Claims that are really questions."],
+            "answers": ["Rules may include: walk, wash hands, no tasting, report spills, careful with tools.", "Any sentence that includes a measured or observed fact supporting a claim."],
+        },
+        "pathway": "Earth/Space Science Unit 0 uses the same CER routine, so students arrive in grade 9 already fluent.",
+    },
+    {
+        "id": "1.2",
+        "title": "What Is Soil?",
+        "goal": "Describe soil as a mixture and compare three soils with your senses and a drainage test.",
+        "targets": [
+            "I can name the four parts of soil.",
+            "I can compare soils by color, feel, smell, and drainage.",
+        ],
+        "vocab": [
+            ("soil", "A mixture of broken rock, dead plant and animal matter, water, and air."),
+            ("mineral particle", "A tiny piece of rock in soil: sand, silt, or clay."),
+            ("organic matter", "Material that came from living things, such as dead roots and leaves."),
+            ("drainage", "How quickly water moves down through soil."),
+        ],
+        "launch": {
+            "title": "Dirt or soil?",
+            "prompt": "A friend says dirt and soil are the same thing. Write a sentence to agree or disagree and give one reason.",
+            "share": "Show of hands, then hear two reasons.",
+        },
+        "learn": [
+            "Soil is a mixture of four things: mineral particles from broken-down rock, organic matter from dead plants and animals, water, and air. A good garden soil is roughly half solid material and half open space that holds water and air.",
+            "Soil forms slowly. Wind, water, and ice break rock into smaller pieces. Plants, fungi, and animals add organic matter. A few centimeters of soil can take hundreds of years to form, which is why farmers protect it.",
+            "Mineral particles come in three sizes. Sand is the largest and feels gritty. Silt is smaller and feels smooth like flour. Clay is the smallest and feels sticky when wet. The mix of these three is called soil texture, and it controls how fast water drains and how much water the soil can hold.",
+        ],
+        "key_idea": "Soil is a living mixture, and its texture decides how water and air move through it.",
+        "mascot": ("thinking", "Here's something to chew on: a handful of healthy soil can hold more living things than there are people on Earth. What do you think they're all doing down there?"),
+        "activity": {
+            "title": "Three-soil comparison",
+            "steps": [
+                "Get three soil samples from your teacher: garden soil, greenhouse potting mix, and sand or lawn soil.",
+                "Look at each sample with a hand lens. Record color and what you can see in it.",
+                "Rub a pinch between your fingers. Record gritty, smooth, or sticky.",
+                "Smell each sample. Record the smell in one or two words.",
+                "Drainage test: put a coffee filter in a funnel over a cup. Add 1/2 cup of soil. Pour in 100 mL of water and start the timer. Record how long it takes for the water to stop dripping and how much water collected.",
+                "Repeat for the other two soils. Keep the soil amount and water amount the same.",
+            ],
+            "table": ["Soil sample", "Color", "Feel", "Smell", "Drip time (s)", "Water collected (mL)"],
+            "rows": 3,
+            "materials": ["3 soil samples", "Hand lenses", "Funnels and coffee filters", "Measuring cups", "100 mL graduated cylinders", "Timers"],
+        },
+        "check": [
+            "Name the four parts of soil.",
+            "Which of your three soils drained fastest? Use a number from your table.",
+        ],
+        "teacher": {
+            "prep": ["Collect three soils and label them A, B, C.", "Set out funnels, filters, and cups for each crew.", "Review drainage test for consistent amounts."],
+            "materials": ["Three soils", "Hand lenses", "Funnels", "Coffee filters", "Cups", "Graduated cylinders", "Timers"],
+            "moves": [
+                "Ask crews to predict which soil drains fastest before testing. Record the prediction.",
+                "Stop after the first soil and check that each crew is pouring water at the same speed.",
+            ],
+            "support": "Provide a pre-labeled table and a partner who reads the timer aloud.",
+            "extension": "Ask 'What would happen if we doubled the water?' and let a crew test it.",
+            "look_fors": ["Different soil amounts between crews.", "Confusing 'drains fast' with 'holds more water.'"],
+            "answers": ["Minerals, organic matter, water, air.", "Sandy soil usually drains fastest; answers should cite a recorded drip time."],
+        },
+        "pathway": "Earth/Space Science students use soil texture charts and a Soil Sleuths lab. This lesson builds the senses-based vocabulary first.",
+    },
+    {
+        "id": "1.3",
+        "title": "The Jar Test",
+        "goal": "Measure the sand, silt, and clay in a soil and name its texture.",
+        "targets": [
+            "I can run a jar test and measure the layers.",
+            "I can calculate the percent of sand, silt, and clay.",
+            "I can name a soil's texture from the percentages.",
+        ],
+        "vocab": [
+            ("sand", "The largest soil particles, 0.05 to 2 millimeters, gritty."),
+            ("silt", "Medium soil particles, smooth like flour."),
+            ("clay", "The smallest soil particles, sticky when wet."),
+            ("loam", "A soil with a balanced mix of sand, silt, and clay."),
+            ("percent", "A part out of 100."),
+        ],
+        "launch": {
+            "title": "Predict the layers",
+            "prompt": "If you shake soil in water and let it sit, which particles do you think settle first: the big ones or the tiny ones? Draw what you expect to see.",
+            "share": "Compare drawings with a neighbor.",
+        },
+        "learn": [
+            "In water, heavy particles sink faster than light ones. Sand settles in about a minute, silt in a few hours, and clay can take a day or more. If you let a jar of shaken soil sit, you get layers you can measure.",
+            "To find percent, divide the height of one layer by the height of all the soil layers and multiply by 100. If the sand layer is 20 mm and all the layers together are 50 mm, the sand is 20 divided by 50, which is 40 percent.",
+            "Loam is the gardener's favorite texture. It has about 40 percent sand, 40 percent silt, and 20 percent clay. It drains well and still holds water. A soil with too much sand dries out. A soil with too much clay stays wet and packs hard.",
+        ],
+        "key_idea": "Texture is a recipe: how much sand, silt, and clay a soil contains.",
+        "mascot": ("tip", "Don't stir the jar after the first shake. The layers form on their own, and the clay shows up as a cloudy top layer. Be patient with the last measurement."),
+        "activity": {
+            "title": "Jar test lab",
+            "steps": [
+                "Fill a clear jar about one third full with your soil. Remove rocks and sticks.",
+                "Add water until the jar is nearly full. Add a drop of dish soap to help the particles separate.",
+                "Tighten the lid and shake hard for three minutes.",
+                "Set the jar on a flat table. Do not move it. Mark the sand layer with tape after 1 minute.",
+                "Mark the silt layer after 2 hours (or at the end of class), and the clay layer after 24 to 48 hours (next meeting).",
+                "Measure each layer in millimeters with a ruler. Calculate the percent of each.",
+                "Enter your numbers into the Soil Jar Test tool to find the texture name.",
+            ],
+            "table": ["Layer", "Height (mm)", "Percent of total"],
+            "rows": 4,
+            "materials": ["Clear straight-sided jars with lids", "Rulers", "Masking tape", "Dish soap", "Soil samples", "Water"],
+        },
+        "check": [
+            "Calculate the percent of sand if the sand layer is 15 mm and all layers total 60 mm.",
+            "Which particle size settles last?",
+        ],
+        "sim": "soil-jar-test",
+        "teacher": {
+            "prep": ["Start jars at least one meeting ahead of the final reading when possible.", "Label jars with crew names.", "Pre-measure soil volume with a scoop so all jars match."],
+            "materials": ["Jars", "Rulers", "Tape", "Dish soap", "Soil", "Water"],
+            "moves": [
+                "Plan for the final clay reading at the next meeting. With an every-other-day schedule, jars sit about 24 to 48 hours.",
+                "Do the first shake at the start of class so silt has settled by the end.",
+            ],
+            "support": "Provide a percent calculation sheet with the formula written out.",
+            "extension": "Let students compare a jar test result with the feel test result and explain any mismatch.",
+            "look_fors": ["Skipping the total (dividing by the jar height instead of the soil layers).", "Bumping jars during settling."],
+            "answers": ["15 / 60 x 100 = 25 percent.", "Clay."],
+        },
+        "pathway": "Earth/Space Science soil texture charts use the same sand, silt, and clay idea. AP Environmental Science treats texture as part of soil quality.",
+    },
+    {
+        "id": "1.4",
+        "title": "Soil Is Alive",
+        "goal": "Explain the role of decomposers and start a worm bin and compost jar.",
+        "targets": [
+            "I can name three kinds of decomposers.",
+            "I can explain how compost turns waste into soil food.",
+            "I can set up a worm bin and record daily observations.",
+        ],
+        "vocab": [
+            ("decomposer", "A living thing that breaks down dead plants and animals."),
+            ("compost", "Decomposed organic matter that feeds soil."),
+            ("nutrient", "A substance plants need to grow, such as nitrogen."),
+            ("vermicompost", "Compost made by worms."),
+        ],
+        "launch": {
+            "title": "Where does the leaf go?",
+            "prompt": "Every fall leaves drop to the ground, but forests do not fill up with leaves. Where do they go? Write your best explanation.",
+            "share": "Table talk, then two ideas shared with the class.",
+        },
+        "learn": [
+            "Healthy soil is full of life. Bacteria and fungi break dead material into nutrients. Earthworms and insects chew leaves into smaller pieces and mix them into the soil. Together they recycle nutrients so new plants can use them.",
+            "Compost is a way to speed that up. A good pile has browns (dry leaves, shredded paper, cardboard) for carbon, greens (food scraps, fresh plants) for nitrogen, water, and air. A rule of thumb is about two to three parts brown to one part green by volume. Meat, dairy, and oily food are left out because they attract pests and smell.",
+            "Red wiggler worms are small composting worms that eat food scraps and bedding and leave behind castings, a rich soil amendment. They live in bins at room temperature. They do not survive freezing, so the worm bin lives in the classroom.",
+        ],
+        "key_idea": "Decomposers recycle dead material into nutrients, which is why soil with life grows better plants.",
+        "mascot": ("neutral", "I'm a red wiggler, so this lesson is personal. Feed me small scraps, keep my bedding as damp as a wrung-out sponge, and I'll do the rest."),
+        "activity": {
+            "title": "Build a worm bin",
+            "steps": [
+                "Tear newspaper into thin strips and soak them in water. Squeeze them out until they feel like a wrung-out sponge.",
+                "Fill the bin about two-thirds full with bedding and add a handful of soil.",
+                "Add red wiggler worms and one small handful of fruit or vegetable scraps buried under the bedding.",
+                "Cover with a dry sheet of newspaper and put the lid on, leaving air holes.",
+                "Start a bin log: date, temperature, bedding moisture (dry, damp, wet), what was added, and observations.",
+                "Set up a compost jar to compare: leaves and scraps in a clear jar, labeled with the date. Observe at each meeting.",
+            ],
+            "table": ["Date", "Temperature (F)", "Moisture", "Food added", "Observations"],
+            "rows": 6,
+            "materials": ["Worm bin with air holes", "Red wiggler worms", "Newspaper", "Spray bottle", "Thermometer", "Clear jar for compost comparison"],
+        },
+        "check": [
+            "Name two decomposers and tell what each does.",
+            "Why does the worm bin stay in the classroom?",
+        ],
+        "teacher": {
+            "prep": ["Order red wigglers 1 to 2 weeks ahead.", "Drill air holes in a bin and lid.", "Collect fruit and vegetable scraps in a labeled container."],
+            "materials": ["Bin", "Worms", "Newspaper", "Spray bottle", "Thermometer", "Jar"],
+            "moves": [
+                "Have crews tear and soak bedding so every student handles the materials.",
+                "Assign a weekly bin caretaker. On an every-other-day schedule, weekend care needs a plan (a sealed bin with moist bedding will last a few days).",
+            ],
+            "support": "Provide an illustrated decomposer card set.",
+            "extension": "Students design a feeding schedule and predict how much waste the bin can handle.",
+            "look_fors": ["Overfeeding, which makes the bin smell.", "Confusing decomposers with predators."],
+            "answers": ["Examples: bacteria break material into nutrients; earthworms mix and chew material.", "Worms die in freezing temperatures."],
+        },
+        "pathway": "AP Environmental Science runs a Soil Microbe lab. Students who have kept a worm bin already have a mental model for it.",
+    },
+    {
+        "id": "1.5",
+        "title": "Inside a Seed",
+        "goal": "Open a seed and identify the parts that let a plant start.",
+        "targets": [
+            "I can name the parts of a seed.",
+            "I can explain why seeds need water, oxygen, and the right temperature.",
+        ],
+        "vocab": [
+            ("seed coat", "The protective outer layer of a seed."),
+            ("embryo", "The tiny baby plant inside a seed."),
+            ("cotyledon", "The seed leaf that stores food for the embryo."),
+            ("germination", "When a seed starts to grow into a plant."),
+        ],
+        "launch": {
+            "title": "What is in there?",
+            "prompt": "Draw what you think is inside a bean seed. Label as many parts as you can.",
+            "share": "Compare drawings with a partner and add one thing you missed.",
+        },
+        "learn": [
+            "A seed is a plant waiting for the right conditions. It has three main parts: the seed coat protects it, the embryo is the baby plant, and the cotyledons store food so the embryo can grow before it has leaves.",
+            "The embryo has a tiny root called the radicle and a tiny shoot. When a seed takes in water, the coat softens and swells. The radicle pushes out first and grows down. Then the shoot grows up toward light.",
+            "Germination needs three things: water, oxygen, and a suitable temperature. Cool-season seeds like peas and lettuce sprout in cool soil. Warm-season seeds like peppers and tomatoes need warmth, which is why growers start them indoors.",
+        ],
+        "key_idea": "A seed has everything needed to start: protection, a baby plant, and stored food. It only needs the right conditions.",
+        "mascot": ("thinking", "A seed can sit for years and still wake up when conditions are right. How do you think it knows when to start?"),
+        "activity": {
+            "title": "Bean dissection",
+            "steps": [
+                "Get a soaked lima bean (soaked overnight) and a dry one.",
+                "Compare the two. Record size and feel in your notebook.",
+                "Peel off the seed coat from the soaked bean. Sketch the coat.",
+                "Carefully split the bean in half. Use a hand lens to find the embryo.",
+                "Sketch the inside and label the seed coat, cotyledons, radicle, and shoot.",
+                "Calculate how much the bean grew in mass or length from dry to soaked, if you measured both.",
+            ],
+            "table": ["Observation", "Dry bean", "Soaked bean"],
+            "rows": 4,
+            "materials": ["Soaked and dry lima beans", "Hand lenses", "Toothpicks", "Paper plates", "Rulers"],
+        },
+        "check": [
+            "Label the three parts of a seed.",
+            "Name two things a seed needs to germinate.",
+        ],
+        "teacher": {
+            "prep": ["Soak lima beans overnight before class.", "Set out dry beans for comparison."],
+            "materials": ["Lima beans", "Lenses", "Toothpicks", "Plates"],
+            "moves": ["Do a quick demonstration split under a document camera before students start.", "Use a corn kernel as a second example if time allows."],
+            "support": "Provide a labeled diagram to compare with.",
+            "extension": "Compare a bean (two cotyledons) with a corn kernel (one cotyledon) and sketch both.",
+            "look_fors": ["Calling the cotyledon the 'leaf' that will emerge.", "Confusing the radicle with the shoot."],
+            "answers": ["Seed coat, embryo, cotyledon.", "Water, oxygen, suitable temperature."],
+        },
+        "pathway": "CAPS Natural Resources, Sustainability & Food Systems begins with plant growth and development. This lesson gives students the structure first.",
+    },
+    {
+        "id": "1.6",
+        "title": "Will It Sprout?",
+        "goal": "Test the germination rate of seeds and compare two seed lots.",
+        "targets": [
+            "I can design a simple germination test.",
+            "I can calculate a germination rate.",
+            "I can graph and explain my results.",
+        ],
+        "vocab": [
+            ("germination rate", "The percent of seeds that sprout."),
+            ("viable", "Able to grow."),
+            ("control", "The sample you keep the same for comparison."),
+            ("replicate", "A repeated test, used to check your result."),
+        ],
+        "launch": {
+            "title": "Old seed or new seed?",
+            "prompt": "A packet of tomato seeds is five years old. Would you plant it? How could you find out whether it will grow without planting a whole garden?",
+            "share": "Pair share, then two ideas shared out.",
+        },
+        "learn": [
+            "Growers test seeds because not every seed is viable. A germination test counts how many of a small sample sprout. If 8 of 10 seeds sprout, the germination rate is 80 percent.",
+            "To make a fair test, change only one variable. You might compare fresh seed with old seed, or compare warm and cool conditions. Everything else, such as the amount of water, must stay the same. Test at least 10 seeds so a single failure does not mislead you.",
+            "Use a damp (not dripping) paper towel in a zip bag. Place it somewhere warm and out of direct sunlight. Count sprouted seeds at each meeting and record the numbers.",
+        ],
+        "key_idea": "A fair test changes one variable and keeps the rest the same.",
+        "mascot": ("tip", "Damp, not soaked. A paper towel that drips is too wet and seeds can rot. Squeeze it out until it feels like a wrung-out sponge, just like my bedding."),
+        "activity": {
+            "title": "Germination test",
+            "steps": [
+                "Choose your variable: fresh vs. old seed, or warm vs. cool. Write your question and prediction.",
+                "Label two zip bags with your crew name, seed type, and condition.",
+                "Place 10 seeds on a damp paper towel in each bag. Seal the bags and tape them to a window or tray.",
+                "At each class meeting, count sprouted seeds and record the number.",
+                "After at least 7 days (three meetings), calculate the germination rate for each bag.",
+                "Make a bar graph comparing the two rates.",
+            ],
+            "table": ["Date", "Seeds sprouted (Bag A)", "Seeds sprouted (Bag B)", "Notes"],
+            "rows": 5,
+            "materials": ["Seeds (two lots)", "Zip bags", "Paper towels", "Markers", "Tape", "Spray bottle"],
+        },
+        "check": [
+            "9 of 12 seeds sprouted. What is the germination rate?",
+            "Why must the amount of water be the same in both bags?",
+        ],
+        "teacher": {
+            "prep": ["Collect two seed lots (new packet and old or stored seed).", "Pre-label bags.", "Plan for data collection over 3 meetings."],
+            "materials": ["Seeds", "Bags", "Towels", "Markers", "Tape"],
+            "moves": ["Use a fast sprouter like radish or lettuce so students see results in the unit.", "Hold a brief data check at the start of the next two meetings."],
+            "support": "Provide a pre-drawn data table and a percent calculation card.",
+            "extension": "Students propose a second variable (light vs. dark) and write the protocol.",
+            "look_fors": ["Changing two things at once.", "Reporting a count instead of a percent."],
+            "answers": ["9 / 12 x 100 = 75 percent.", "Otherwise water could explain the difference instead of the variable being tested."],
+        },
+        "pathway": "CAPS and AP Environmental Science rely on controlled experiments. Starting with a simple, low-risk test builds the habit.",
+    },
+    {
+        "id": "1.7",
+        "title": "Reading a Seed Packet",
+        "goal": "Find the planting information in a seed packet and use it to plan.",
+        "targets": [
+            "I can find depth, spacing, days to germinate, and days to maturity on a packet.",
+            "I can use packet information to answer a planting question.",
+        ],
+        "vocab": [
+            ("days to maturity", "How many days from sowing (or transplanting) until harvest."),
+            ("spacing", "How far apart plants should be."),
+            ("transplant", "A young plant moved from one place to another."),
+            ("cool-season crop", "A crop that grows best in cool weather."),
+            ("warm-season crop", "A crop that needs warm weather."),
+        ],
+        "launch": {
+            "title": "A packet puzzle",
+            "prompt": "You have a seed packet. List three things you would want to know before planting. Where on the packet might you find each?",
+            "share": "Pair share.",
+        },
+        "learn": [
+            "A seed packet is a tiny instruction manual. The front shows the crop and variety. The back lists how deep to plant, how far apart plants should be, how many days until seeds sprout, how many days until harvest, how much sun the plant needs, and when to plant.",
+            "A good rule for depth is about two times the width of the seed. Tiny seeds like lettuce barely get covered. Large seeds like peas go deeper. Always check the packet.",
+            "Packets also tell you if a crop is cool-season or warm-season. Cool-season crops (lettuce, spinach, radish, peas, kale) can be sown in cool soil and tolerate light frost. Warm-season crops (tomatoes, peppers, basil, beans) are killed by frost and need warm soil.",
+        ],
+        "key_idea": "The packet tells you the crop's needs, so you can match the crop to the season.",
+        "mascot": ("tip", "Look for the 'packed for' year on the packet. Seed that is older loses life, which is why we test it."),
+        "activity": {
+            "title": "Packet scavenger hunt",
+            "steps": [
+                "Each crew gets five seed packets.",
+                "Fill in the table for each packet: crop, depth, spacing, days to germinate, days to maturity, cool or warm season.",
+                "Rank your crops from fastest to slowest to harvest.",
+                "Choose the best crop for a quick winter harvest and explain using a number from a packet.",
+            ],
+            "table": ["Crop", "Depth", "Spacing", "Days to germinate", "Days to maturity", "Cool or warm"],
+            "rows": 5,
+            "materials": ["Seed packets (radish, lettuce, spinach, peas, kale, tomato, pepper, basil)", "Rulers"],
+        },
+        "check": [
+            "Which crop on your table matures fastest, and how many days?",
+            "Is a pepper a cool-season or warm-season crop? What does that mean for planting?",
+        ],
+        "teacher": {
+            "prep": ["Collect at least 8 different packets (donations are fine).", "Make a recording sheet for each crew."],
+            "materials": ["Packets", "Rulers"],
+            "moves": ["Model reading one packet aloud, then release crews.", "Connect to the greenhouse: which crop on the list can actually grow here now?"],
+            "support": "Provide a packet with the key lines highlighted.",
+            "extension": "Students compute a harvest date for each crop given a sow date.",
+            "look_fors": ["Mixing up days to germinate with days to maturity."],
+            "answers": ["Radish is often the fastest, about 25 to 30 days (answers vary by packet).", "Warm-season; it needs warmth, so start indoors and plant out after frost."],
+        },
+        "pathway": "Intro to Foods includes vegetables, fruits, and salads. Students who know a crop's growth cycle appreciate seasonal food.",
+    },
+    {
+        "id": "1.8",
+        "title": "The Planting Calendar",
+        "goal": "Use frost dates and days to maturity to choose when to sow.",
+        "targets": [
+            "I can explain what frost dates are and why they matter.",
+            "I can calculate a sow date by counting from a frost date.",
+        ],
+        "vocab": [
+            ("frost date", "The average date of the last spring frost or first fall frost."),
+            ("growing season", "The number of frost-free days in a place."),
+            ("frost-tender", "Killed by frost."),
+            ("frost-hardy", "Able to survive light frost."),
+        ],
+        "launch": {
+            "title": "The cold deadline",
+            "prompt": "A tomato plant needs 70 days from transplanting to ripe fruit. If the first frost is on October 5, what is the latest date you could transplant it? Show your counting.",
+            "share": "Compare strategies for counting backward.",
+        },
+        "learn": [
+            "Minnesota has a short growing season. In the Twin Cities the last spring frost is usually around mid-May and the first fall frost around early to mid October, so the frost-free season is roughly 150 days. Your local dates may differ by a week or two.",
+            "Growers plan backward. For a spring crop, count back from the last frost date. Peppers are often started indoors about 8 to 10 weeks before the last frost, so a mid-May frost date means sowing in mid-March. For a fall crop, count back from the first frost date using the days to maturity, and add about two extra weeks because plants grow slowly as days get shorter.",
+            "Frost-hardy crops can be planted earlier in spring and later in fall. Frost-tender crops must wait until frost is past.",
+        ],
+        "key_idea": "Planting dates come from a frost date and a crop's timing. You count, you do not guess.",
+        "mascot": ("thinking", "Frost dates are averages, not promises. A cold snap in May can still happen, so growers keep row cover handy."),
+        "activity": {
+            "title": "Make a planting calendar",
+            "steps": [
+                "Open the Planting Calendar tool and set the last spring and first fall frost dates for your area.",
+                "Choose five crops. For each, record the sow date, transplant date, and harvest date the tool gives you.",
+                "Check one result by hand: count the weeks on a paper calendar and compare.",
+                "Create a one-page calendar for your crew with your five crops on a timeline.",
+            ],
+            "table": ["Crop", "Sow date", "Transplant date", "Harvest date", "Frost-hardy?"],
+            "rows": 5,
+            "materials": ["Planting Calendar tool", "Paper calendars", "Colored pencils"],
+        },
+        "check": [
+            "Why do growers count backward from a frost date?",
+            "Name one frost-hardy crop and one frost-tender crop.",
+        ],
+        "sim": "planting-calendar",
+        "season": {
+            "fall": "Emphasize the first fall frost. Students find which crops can still be sown now and still finish.",
+            "spring": "Emphasize the last spring frost. Students plan the whole semester backward from mid-May.",
+        },
+        "teacher": {
+            "prep": ["Look up the local last and first frost dates from the state climatology office or a local station.", "Preload the Planting Calendar tool with those dates."],
+            "materials": ["Computers or tablets", "Paper calendars"],
+            "moves": ["Model the counting-backward method on the board before releasing students to the tool.", "Have crews swap calendars and check one result by hand."],
+            "support": "Provide a blank calendar with the frost date circled.",
+            "extension": "Students research how a warmer or colder year would shift their dates.",
+            "look_fors": ["Counting forward instead of backward.", "Forgetting that days to maturity count from transplanting for some crops."],
+            "answers": ["Because the deadline is fixed by weather; the sow date depends on the crop's timing.", "Hardy: spinach, kale, peas, radish, lettuce. Tender: tomato, pepper, basil, beans."],
+        },
+        "pathway": "Earth/Space Science covers weather and climate. Frost dates are a practical example of using climate data.",
+    },
+    {
+        "id": "1.9",
+        "title": "Planting Day",
+        "goal": "Sow seeds on your crew's planting schedule and record it.",
+        "targets": [
+            "I can fill a seed-starting flat and sow at the correct depth and spacing.",
+            "I can keep a planting log.",
+        ],
+        "vocab": [
+            ("flat", "A tray used to start many seeds."),
+            ("seed-starting mix", "A light, sterile soil blend used for seeds."),
+            ("bottom watering", "Watering from below so seeds are not disturbed."),
+        ],
+        "launch": {
+            "title": "Plan before you plant",
+            "prompt": "Review your crew's planting calendar. Which crops are you sowing today, how deep, and how many seeds per cell?",
+            "share": "Crew check: each member names one step.",
+        },
+        "learn": [
+            "Seeds need a light, loose mix that holds water without packing. Fill each cell loosely, press gently, and sow at the depth on the packet. Cover lightly, label right away, and water from below so the seeds stay in place.",
+            "Labels matter more than you think. A flat without labels is a mystery by the second week. Write the crop, variety, date, and crew on every label.",
+        ],
+        "key_idea": "A clear label and a planting log turn an experiment into usable data.",
+        "mascot": ("tip", "Sow two or three seeds per cell, then thin to the strongest. Thinning feels sad but gives the best plant room to grow."),
+        "activity": {
+            "title": "Sow and record",
+            "steps": [
+                "Wash your hands and gather supplies for your crew.",
+                "Fill a flat with seed-starting mix. Moisten it until it feels like a wrung-out sponge.",
+                "Sow your crops according to your planting calendar. Check depth and spacing on the packet.",
+                "Label each row with a plant label.",
+                "Water from below and place the flat in the correct spot (greenhouse bed, cold frame, or classroom light shelf).",
+                "Record every crop in the class planting log.",
+            ],
+            "table": ["Crop", "Variety", "Date sown", "Seeds per cell", "Location", "Crew"],
+            "rows": 5,
+            "materials": ["Flats or cell trays", "Seed-starting mix", "Seeds", "Plant labels", "Markers", "Spray bottles", "Class planting log"],
+        },
+        "check": [
+            "What three things go on every plant label?",
+            "Why do we water from below?",
+        ],
+        "season": {
+            "fall": "Sow a second round of lettuce, spinach, and kale in greenhouse beds, and radish in a cold frame. Early September sowings finish before cold weather.",
+            "spring": "Start onions and leeks on heat mats under classroom lights. Peppers wait until about the sixth week, when the calendar says it is time.",
+        },
+        "teacher": {
+            "prep": ["Set up work stations with premixed moist seed-starting mix.", "Prepare a class planting log on a clipboard or shared spreadsheet."],
+            "materials": ["Flats", "Mix", "Seeds", "Labels", "Spray bottles"],
+            "moves": ["Use crew jobs: mixer, sower, labeler, recorder.", "Photograph each flat for the planting log."],
+            "support": "Pre-cut paper templates showing planting depth.",
+            "extension": "Eighth grade and returning students plan a succession sowing schedule for the season.",
+            "look_fors": ["Overwatering or compacting soil.", "Missing labels."],
+            "answers": ["Crop, date, crew (variety also acceptable).", "To avoid washing seeds out and to avoid crusting the soil surface."],
+        },
+        "pathway": "CAPS students manage real growing systems. Planting logs are the same records they will later analyze.",
+    },
+    {
+        "id": "1.10",
+        "title": "Unit 1 Check and Reflection",
+        "goal": "Show what you know about soil and seeds and write a claim-evidence-reasoning recommendation.",
+        "targets": [
+            "I can use data from the unit to make a recommendation.",
+            "I can reflect on which targets I have met.",
+        ],
+        "vocab": [],
+        "launch": {
+            "title": "Retrieval warm-up",
+            "prompt": "Without your notes, write three things you now know about soil or seeds that you did not know four weeks ago.",
+            "share": "Share one with a partner.",
+        },
+        "learn": [
+            "Today you bring together your jar test, drainage test, and germination data. The performance task asks you to recommend one soil blend for the class flats and defend it with evidence. Review the CER frames from Lesson 1.1.",
+        ],
+        "key_idea": "Good decisions start with measurements, and good writing connects measurements to science ideas.",
+        "mascot": ("celebration", "You went from 'what is soil?' to making a data-backed recommendation. That is real agricultural science. Nicely done."),
+        "activity": {
+            "title": "Performance task: choose the soil",
+            "steps": [
+                "Gather your data tables from Lessons 1.2 and 1.3.",
+                "Choose one soil blend to recommend for seed flats.",
+                "Write a CER paragraph. Include at least two measurements with units.",
+                "Add a data table or graph.",
+                "Complete the unit quiz and the self-check below.",
+            ],
+            "materials": ["Notebook", "Data tables", "Colored pencils"],
+        },
+        "check": [
+            "Fill out the Unit 1 self-check: red (not yet), yellow (almost), or green (got it) for each target.",
+        ],
+        "teacher": {
+            "prep": ["Print the rubric.", "Open the Unit 1 quiz in Canvas or print it."],
+            "materials": ["Rubrics", "Quiz"],
+            "moves": ["Give half of the time for the CER and half for the quiz, or split across two meetings.", "Collect self-checks to plan reteaching."],
+            "support": "Provide a CER paragraph frame and a partially filled graph.",
+            "extension": "Students critique another crew's recommendation using the rubric.",
+            "look_fors": ["Claims with no numbers.", "Graphs missing axis labels or units."],
+            "answers": ["See the performance task rubric on the unit page."],
+        },
+        "pathway": "The Earth/Space Science Soil Sleuths lab asks the same kind of question with texture charts and a recommendation.",
+    },
+]
+
+QUIZ = [
+    ("Which list names the four parts of soil?", ["Minerals, organic matter, water, and air", "Sand, silt, clay, and loam", "Roots, leaves, stems, and seeds", "Water, sunlight, wind, and heat"], 0, "Soil", "Soil is a mixture of mineral particles, organic matter, water, and air."),
+    ("A soil feels smooth like flour when rubbed. Which particle is most common?", ["Sand", "Silt", "Clay", "Gravel"], 1, "Soil texture", "Silt feels smooth. Sand is gritty and clay is sticky."),
+    ("In a jar test, which layer settles to the bottom first?", ["Clay", "Silt", "Sand", "Organic matter"], 2, "Jar test", "Sand particles are largest and sink fastest."),
+    ("A sand layer is 20 mm and all layers total 80 mm. What percent is sand?", ["20%", "25%", "40%", "80%"], 1, "Percent", "20 divided by 80 equals 0.25, which is 25 percent."),
+    ("Which soil texture has a balanced mix of sand, silt, and clay?", ["Loam", "Sandy soil", "Clay", "Gravel"], 0, "Loam", "Loam has about 40 percent sand, 40 percent silt, and 20 percent clay."),
+    ("What do decomposers do in soil?", ["Absorb sunlight", "Break dead material into nutrients", "Make rocks", "Drain water"], 1, "Decomposers", "Decomposers recycle dead material into nutrients plants can use."),
+    ("Which part of a seed stores food for the embryo?", ["Seed coat", "Radicle", "Cotyledon", "Root hair"], 2, "Seed parts", "Cotyledons store food until the plant can make its own."),
+    ("8 of 10 radish seeds sprout. What is the germination rate?", ["8%", "10%", "18%", "80%"], 3, "Germination rate", "8 divided by 10 times 100 equals 80 percent."),
+    ("To make a germination test fair, you should", ["Change two things at once", "Use different amounts of water", "Change one variable and keep the others the same", "Test only one seed"], 2, "Fair test", "A fair test changes only one variable."),
+    ("Which crop is frost-tender and must wait until after the last spring frost?", ["Spinach", "Pea", "Kale", "Tomato"], 3, "Frost dates", "Tomatoes are killed by frost; spinach, peas, and kale are frost-hardy."),
+]
+
+SHORT_ANSWER = [
+    ("Write a CER sentence about which of two soils drained faster. Include one number from your data.", "Answers should include a claim, a measured value with units, and a reason related to particle size or air space."),
+]
