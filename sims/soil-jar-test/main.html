@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soil Jar Test</title>
+<style>
+:root{--g:#2e7d32;--gl:#e8f5e9;--ink:#1f2a24;--mut:#5b6b62;--line:#d5e0d8}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff;padding:14px}
+h1{font-size:1.15rem;margin:0 0 4px}p.s{margin:0 0 12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:minmax(230px,1fr) 150px minmax(230px,1fr);gap:18px;align-items:start}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.9rem;margin-bottom:10px}
+input[type=number]{width:90px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px}
+.jar{width:130px;height:260px;border:3px solid #78909c;border-radius:10px 10px 22px 22px;background:linear-gradient(#f3fafd,#e6f3f9);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;margin:auto}
+.jar div{width:100%;transition:height .3s}
+.bar{height:14px;border-radius:7px;background:#eef3ef;overflow:hidden;margin:3px 0 10px}.bar i{display:block;height:100%}
+.res{background:var(--gl);border-radius:8px;padding:12px;border:1px solid var(--line)}
+.res strong.n{font-size:1.4rem;color:#1b5e20;display:block}
+.k{font-size:.82rem;color:var(--mut)}
+.lab{font-size:.85rem;display:flex;justify-content:space-between}
+</style></head><body>
+<h1>Soil Jar Test</h1>
+<p class="s">Enter the height of each layer from your jar in millimeters. The tool finds the percent of each and the soil texture.</p>
+<div class="grid">
+ <div>
+  <label>Sand layer (mm)<input type="number" id="sand" min="0" value="20"></label>
+  <label>Silt layer (mm)<input type="number" id="silt" min="0" value="20"></label>
+  <label>Clay layer (mm)<input type="number" id="clay" min="0" value="10"></label>
+  <p class="k">Measure sand after 1 minute, silt after about 2 hours, and clay after 24 to 48 hours. Subtract to get each layer's height.</p>
+ </div>
+ <div class="jar" id="jar" aria-label="Jar with soil layers"></div>
+ <div>
+  <div class="lab"><span>Sand</span><b id="ps"></b></div><div class="bar"><i id="bs" style="background:#d9b26f"></i></div>
+  <div class="lab"><span>Silt</span><b id="pi"></b></div><div class="bar"><i id="bi" style="background:#a8845a"></i></div>
+  <div class="lab"><span>Clay</span><b id="pc"></b></div><div class="bar"><i id="bc" style="background:#7a4e36"></i></div>
+  <div class="res"><span class="k">Soil texture</span><strong class="n" id="name">&nbsp;</strong><span id="desc" class="k"></span></div>
+ </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function classify(sand,silt,clay){
+ if(silt+1.5*clay<15)return"Sand";
+ if(silt+1.5*clay>=15&&silt+2*clay<30)return"Loamy sand";
+ if((clay>=7&&clay<20&&sand>52&&silt+2*clay>=30)||(clay<7&&silt<50&&silt+2*clay>=30))return"Sandy loam";
+ if(clay>=7&&clay<27&&silt>=28&&silt<50&&sand<=52)return"Loam";
+ if((silt>=50&&clay>=12&&clay<27)||(silt>=50&&silt<80&&clay<12))return"Silt loam";
+ if(silt>=80&&clay<12)return"Silt";
+ if(clay>=20&&clay<35&&silt<28&&sand>45)return"Sandy clay loam";
+ if(clay>=27&&clay<40&&sand>20&&sand<=45)return"Clay loam";
+ if(clay>=27&&clay<40&&sand<=20)return"Silty clay loam";
+ if(clay>=35&&sand>45)return"Sandy clay";
+ if(clay>=40&&silt>=40)return"Silty clay";
+ if(clay>=40&&sand<=45&&silt<40)return"Clay";
+ return"Loam";
+}
+const NOTES={"Sand":"Drains very fast and dries out. Add compost to hold water.","Loamy sand":"Drains fast. Add organic matter.","Sandy loam":"Drains well and warms early. Good for root crops.","Loam":"A balanced soil that drains well and holds water. The gardener's favorite.","Silt loam":"Smooth, holds water well, and is fertile. Can crust on top.","Silt":"Holds water but packs easily.","Sandy clay loam":"Holds water, drains moderately.","Clay loam":"Holds water and nutrients, drains slowly. Add organic matter.","Silty clay loam":"Holds water and nutrients, drains slowly.","Sandy clay":"Sticky when wet, drains slowly.","Silty clay":"Holds lots of water. Packs hard.","Clay":"Holds water and nutrients but drains slowly and packs hard."};
+function upd(){
+ const a=Math.max(0,+$("sand").value||0),b=Math.max(0,+$("silt").value||0),c=Math.max(0,+$("clay").value||0),t=a+b+c;
+ if(!t){$("name").textContent="Enter your layers";$("desc").textContent="";return}
+ const ps=a/t*100,pi=b/t*100,pc=c/t*100;
+ for(const [id,v] of [["s",ps],["i",pi],["c",pc]]){$("p"+id).textContent=v.toFixed(0)+"%";$("b"+id).style.width=v+"%"}
+ $("jar").innerHTML=`<div style="height:${pc*0.8}%;background:#7a4e36"></div><div style="height:${pi*0.8}%;background:#a8845a"></div><div style="height:${ps*0.8}%;background:#d9b26f"></div>`;
+ const n=classify(ps,pi,pc);$("name").textContent=n;$("desc").textContent=NOTES[n]||"";
+}
+["sand","silt","clay"].forEach(i=>$(i).oninput=upd);upd();
+// self-test: 40/40/20 should be Loam
+console.assert(classify(40,40,20)==="Loam","classify test");
+</script></body></html>
